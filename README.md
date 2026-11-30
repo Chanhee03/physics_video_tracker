@@ -51,11 +51,11 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 공기저항을 속도에 비례하는 선형 감쇠로 둔 2차원 운동입니다 (b = c/m):
 
-$$\dot v_x = -b\,v_x, \qquad \dot v_y = -g - b\,v_y$$
+$$\dot v_x = -b\ v_x, \qquad \dot v_y = -g - b\ v_y$$
 
 해밀토니안 관점에서 일반화 좌표 q = y, 정준 운동량 p = m·v_y로 쓰면
 
-$$H(q,p) = \frac{p^2}{2m} + mgq, \qquad \frac{dH}{dt} = -b\,\frac{p^2}{m} \le 0$$
+$$H(q,p) = \frac{p^2}{2m} + mgq, \qquad \frac{dH}{dt} = -b\ \frac{p^2}{m} \le 0$$
 
 입니다. b = 0이면 H(역학적 에너지)가 보존되고, b > 0이면 감쇠가 한 일만큼 정확히 줄어듭니다. 오른쪽 아래 그래프의 점선이 이 관계를 검증한 결과입니다.
 
@@ -72,7 +72,7 @@ $$H(q,p) = \frac{p^2}{2m} + mgq, \qquad \frac{dH}{dt} = -b\,\frac{p^2}{m} \le 0$
 
 **심플렉틱 오일러 적분기**: 속도(운동량)를 먼저 갱신(kick)하고, 새 속도로 위치를 갱신(drift)합니다.
 
-$$v_{n+1} = v_n e^{-b\,dt} - g\,\frac{1-e^{-b\,dt}}{b}, \qquad y_{n+1} = y_n + v_{n+1}\,dt$$
+$$v_{n+1} = v_n e^{-b\ dt} - g\ \frac{1-e^{-b\ dt}}{b}, \qquad y_{n+1} = y_n + v_{n+1}\ dt$$
 
 - 위상 공간의 면적을 보존하므로(심플렉틱), 일반 오일러법처럼 인위적으로 에너지가 늘거나 줄지 않습니다.
 - 처음에는 감쇠를 `v/(1 + b·dt)`로 근사했는데, 잡음 없는 정답 궤적에 피팅해도 **g가 9.829로 나왔습니다.** 근사 오차가 g·b·dt/2 ≈ 0.02만큼 편향을 만들었기 때문입니다. 한 스텝을 정확히 푼 지수식으로 바꾸자 9.808이 되었습니다.
